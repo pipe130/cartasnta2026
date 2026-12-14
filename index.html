@@ -16,7 +16,7 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #1d3c34 0%, #0d1f1b 55%, #07110f 100%);
+      background: #07110f;
       font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
       flex-direction: column;
@@ -28,17 +28,38 @@
       color: #f8fafc;
     }
 
-    /* Luces cálidas de fondo */
-    .ambient-glow {
+    /* Fondo de fotos pasando lentamente */
+    .bg-slideshow {
       position: fixed;
-      width: 340px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 70%);
-      top: 12%;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
+      inset: 0;
       z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 2.2s ease-in-out, transform 11s ease-out;
+      filter: saturate(0.85) contrast(1.04);
+    }
+
+    .bg-slide.active {
+      opacity: 0.42;
+      transform: scale(1.12);
+    }
+
+    /* Oscurecedor para que las fotos se sientan de fondo y la lectura sea cómoda */
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 20%, rgba(13, 31, 27, 0.52) 0%, rgba(7, 17, 15, 0.84) 100%);
     }
 
     /* Copos de nieve */
@@ -48,8 +69,8 @@
       color: #ffffff;
       user-select: none;
       pointer-events: none;
-      z-index: 1;
-      text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+      z-index: 2;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
       animation: fall linear infinite;
     }
 
@@ -71,9 +92,9 @@
       top: 18px;
       right: 18px;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(253, 230, 138, 0.35);
       color: #fde68a;
       padding: 8px 14px;
       border-radius: 999px;
@@ -87,7 +108,7 @@
     }
 
     .music-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(30, 41, 59, 0.85);
     }
 
     /* Escena del Sobre */
@@ -130,7 +151,6 @@
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
 
-    /* Hoja asomándose por dentro */
     .inner-paper-preview {
       position: absolute;
       left: 16px;
@@ -152,7 +172,6 @@
       font-size: 1.2rem;
     }
 
-    /* Bolsillo frontal del sobre */
     .envelope-pocket {
       position: absolute;
       inset: 0;
@@ -173,7 +192,6 @@
       border-bottom: 100px solid #991b1b;
     }
 
-    /* Solapa superior que se abre */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -189,7 +207,6 @@
       filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
     }
 
-    /* Sello dorado */
     .wax-seal {
       position: absolute;
       top: 86px;
@@ -208,7 +225,6 @@
       transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    /* Animación al tocar el sobre */
     .envelope-wrapper.open {
       animation: none;
     }
@@ -233,8 +249,8 @@
       font-weight: 600;
       letter-spacing: 0.03em;
       color: #fde68a;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(253, 230, 138, 0.3);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(253, 230, 138, 0.35);
       padding: 10px 22px;
       border-radius: 999px;
       backdrop-filter: blur(8px);
@@ -243,7 +259,7 @@
     }
 
     @keyframes pulseText {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
+      0%, 100% { transform: scale(1); opacity: 0.92; }
       50% { transform: scale(1.05); opacity: 1; }
     }
 
@@ -251,7 +267,7 @@
     .letter-container {
       display: none;
       width: 100%;
-      max-width: 650px;
+      max-width: 660px;
       z-index: 20;
       margin: 24px 0;
     }
@@ -273,11 +289,12 @@
     }
 
     .paper-sheet {
-      background: linear-gradient(180deg, #fffef9 0%, #fcf8ee 100%);
+      background: rgba(255, 253, 247, 0.93);
+      backdrop-filter: blur(8px);
       color: #292524;
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 40px 28px;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(217, 119, 6, 0.25);
+      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(253, 230, 138, 0.35);
       position: relative;
       overflow: hidden;
     }
@@ -306,7 +323,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(180, 83, 9, 0.18);
     }
@@ -325,26 +342,42 @@
 
     .greeting {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.95rem;
+      font-size: 2.15rem;
       font-weight: 700;
       color: #14532d;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
     }
 
     .letter-body p {
-      font-size: 1.02rem;
-      line-height: 1.8;
-      color: #334155;
-      margin-bottom: 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #27272a;
+      margin-bottom: 20px;
       text-align: left;
     }
 
-    .highlight-gift {
+    /* Enlace especial en "impresora 3D" */
+    .gift-link {
       color: #b91c1c;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
       font-weight: 600;
-      background: rgba(254, 226, 226, 0.55);
-      padding: 1px 6px;
-      border-radius: 6px;
+      text-decoration: none;
+      background: linear-gradient(120deg, rgba(254, 202, 202, 0.75), rgba(253, 230, 138, 0.65));
+      padding: 2px 8px;
+      border-radius: 7px;
+      border-bottom: 2px solid #b91c1c;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .gift-link:hover {
+      background: #b91c1c;
+      color: #ffffff;
+      transform: translateY(-1px);
     }
 
     .letter-footer {
@@ -352,21 +385,25 @@
       padding-top: 20px;
       border-top: 1px dashed #cbd5e1;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.35rem;
-      color: #1e293b;
+      font-size: 1.4rem;
+      color: #27272a;
     }
 
     .signature-name {
       display: inline-block;
       margin-top: 6px;
-      font-size: 1.85rem;
+      font-size: 2rem;
+      font-style: italic;
       font-weight: 700;
       color: #b91c1c;
     }
 
     @media (min-width: 600px) {
       .paper-sheet {
-        padding: 48px 46px;
+        padding: 48px 48px;
+      }
+      .letter-body p {
+        font-size: 1.4rem;
       }
       .envelope-wrapper {
         width: 350px;
@@ -390,10 +427,12 @@
   </style>
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <!-- Carrusel lento de fotos de fondo -->
+  <div class="bg-slideshow" id="bgSlideshow"></div>
+  <div class="bg-overlay"></div>
 
   <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
-    <span id="musicIcon">🔊</span> <span id="musicLabel">Música navideña</span>
+    <span id="musicIcon">🔊</span> <span>Música navideña</span>
   </button>
 
   <!-- Pantalla 1: Sobre cerrado -->
@@ -424,7 +463,7 @@
 
         <p>Sé perfectamente que no soy perfecto y que todavía tengo mis cosas que mejorar—sobre todo con mantener mi cuarto ordenado, aunque te juro que me estoy esforzando cada vez más por tener todo en su lugar—, pero también sé que este año he dado el corazón tanto en la escuela como en mis entrenamientos y en cada meta que me propongo.</p>
 
-        <p>Por todo ese esfuerzo, esta Navidad me encantaría pedirte algo muy especial: una <span class="highlight-gift">impresora 3D</span>. Para mí no sería simplemente un regalo más para pasar el rato; siempre veo proyectos increíbles, inventos y piezas de electrónica o robótica que me encantaría crear, y tenerla significaría por fin poder hacer realidad todas esas ideas que tengo en la cabeza con mis propias manos, desde mi escritorio. Sería una herramienta para seguir aprendiendo, crear cosas útiles o reparaciones para la casa y llevar mi creatividad al siguiente nivel —y te prometo hacerle su espacio bien organizado y mantener mi cuarto al cien—.</p>
+        <p>Por todo ese esfuerzo, esta Navidad me encantaría pedirte algo muy especial: una <a class="gift-link" href="https://meli.la/2t6T1vS" target="_blank" rel="noopener noreferrer">impresora 3D ↗</a>. Para mí no sería simplemente un regalo más para pasar el rato; siempre veo proyectos increíbles, inventos y piezas de electrónica o robótica que me encantaría crear, y tenerla significaría por fin poder hacer realidad todas esas ideas que tengo en la cabeza con mis propias manos, desde mi escritorio. Sería una herramienta para seguir aprendiendo, crear cosas útiles o reparaciones para la casa y llevar mi creatividad al siguiente nivel —y te prometo hacerle su espacio bien organizado y mantener mi cuarto al cien—.</p>
 
         <p>Antes de despedirme, quiero darte las gracias desde lo más profundo de mi corazón por todos los regalos de las Navidades pasadas. Hoy que voy creciendo, entiendo de verdad el tiempo, el cariño, el esfuerzo y el sacrificio que siempre hubo detrás de cada detalle para verme sonreír y sorprenderme cada navidad. Es algo que me llena de gratitud, que valoro con el alma y que nunca se me va a olvidar. Gracias por creer en mí, por apoyarme incondicionalmente en mis sueños y por hacer que esta época siga conservando toda su magia, sin importar cuántos años pasen.</p>
       </div>
@@ -437,9 +476,37 @@
   </main>
 
   <script>
+    // 0. Pon aquí los nombres de tus fotos subidas al repositorio (ej. 'foto1.jpg', 'foto2.jpg')
+    const fotos = [
+      'foto1.jpg',
+      'foto2.jpg',
+      'foto3.jpg',
+      'foto4.jpg'
+    ];
+
+    const slideshowEl = document.getElementById('bgSlideshow');
+    const slides = [];
+
+    fotos.forEach((src, idx) => {
+      const div = document.createElement('div');
+      div.className = 'bg-slide' + (idx === 0 ? ' active' : '');
+      div.style.backgroundImage = `url('${src}')`;
+      slideshowEl.appendChild(div);
+      slides.push(div);
+    });
+
+    let currentSlide = 0;
+    if (slides.length > 1) {
+      setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }, 6500); // Cambia cada 6.5 segundos de forma lenta
+    }
+
     // 1. Generador de copos de nieve
     const snowSymbols = ['❄', '❅', '❆', '•'];
-    for (let i = 0; i < 48; i++) {
+    for (let i = 0; i < 45; i++) {
       const flake = document.createElement('div');
       flake.className = 'snowflake';
       flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
@@ -451,12 +518,11 @@
       document.body.appendChild(flake);
     }
 
-    // 2. Melodía navideña suave tipo cajita musical (Web Audio API - sin archivos externos)
+    // 2. Melodía navideña suave tipo cajita musical
     let audioCtx = null;
     let isPlaying = false;
     let melodyTimer = null;
 
-    // Notas de "Noche de Paz" (Frecuencia en Hz, duración en segundos)
     const melody = [
       [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
       [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
