@@ -6,7 +6,7 @@
   <title>Carta para Santa 🎄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -16,50 +16,29 @@
 
     body {
       min-height: 100vh;
-      background: #07110f;
+      background: radial-gradient(circle at 50% 15%, #1d3c34 0%, #0d1f1b 55%, #07110f 100%);
       font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 24px 16px;
+      padding: 24px 16px 48px;
       overflow-x: hidden;
       position: relative;
       color: #f8fafc;
     }
 
-    /* Fondo de fotos pasando lentamente */
-    .bg-slideshow {
+    /* Luz ambiental cálida */
+    .ambient-glow {
       position: fixed;
-      inset: 0;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 70%);
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
       z-index: 0;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .bg-slide {
-      position: absolute;
-      inset: -4%;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 2.2s ease-in-out, transform 11s ease-out;
-      filter: saturate(0.85) contrast(1.04);
-    }
-
-    .bg-slide.active {
-      opacity: 0.42;
-      transform: scale(1.12);
-    }
-
-    /* Oscurecedor para que las fotos se sientan de fondo y la lectura sea cómoda */
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(circle at 50% 20%, rgba(13, 31, 27, 0.52) 0%, rgba(7, 17, 15, 0.84) 100%);
     }
 
     /* Copos de nieve */
@@ -89,10 +68,10 @@
     /* Botón flotante de música */
     .music-btn {
       position: fixed;
-      top: 18px;
-      right: 18px;
+      top: 16px;
+      right: 16px;
       z-index: 50;
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(253, 230, 138, 0.35);
       color: #fde68a;
@@ -108,7 +87,7 @@
     }
 
     .music-btn:hover {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.9);
     }
 
     /* Escena del Sobre */
@@ -269,7 +248,7 @@
       width: 100%;
       max-width: 660px;
       z-index: 20;
-      margin: 24px 0;
+      margin-top: 16px;
     }
 
     .letter-container.show {
@@ -289,11 +268,10 @@
     }
 
     .paper-sheet {
-      background: rgba(255, 253, 247, 0.93);
-      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, #fffef9 0%, #fcf8ee 100%);
       color: #292524;
       border-radius: 20px;
-      padding: 40px 28px;
+      padding: 38px 24px;
       box-shadow: 0 30px 75px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(253, 230, 138, 0.35);
       position: relative;
       overflow: hidden;
@@ -323,13 +301,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       padding-bottom: 14px;
       border-bottom: 1px solid rgba(180, 83, 9, 0.18);
     }
 
     .north-pole-stamp {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -345,7 +323,7 @@
       font-size: 2.15rem;
       font-weight: 700;
       color: #14532d;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       letter-spacing: -0.01em;
     }
 
@@ -363,7 +341,7 @@
     .gift-link {
       color: #b91c1c;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
       text-decoration: none;
       background: linear-gradient(120deg, rgba(254, 202, 202, 0.75), rgba(253, 230, 138, 0.65));
@@ -381,7 +359,7 @@
     }
 
     .letter-footer {
-      margin-top: 30px;
+      margin-top: 28px;
       padding-top: 20px;
       border-top: 1px dashed #cbd5e1;
       font-family: 'Cormorant Garamond', serif;
@@ -391,11 +369,194 @@
 
     .signature-name {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 4px;
       font-size: 2rem;
       font-style: italic;
       font-weight: 700;
       color: #b91c1c;
+    }
+
+    /* Botón de Regalo al final de la carta */
+    .gift-cta-wrapper {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .gift-reveal-btn {
+      background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+      color: #fef3c7;
+      border: 2px solid #fcd34d;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(185, 28, 28, 0.35), 0 0 18px rgba(251, 191, 36, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: gentleBounce 2.4s ease-in-out infinite;
+    }
+
+    .gift-reveal-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 16px 34px rgba(185, 28, 28, 0.45), 0 0 24px rgba(251, 191, 36, 0.5);
+    }
+
+    .gift-reveal-btn.opened {
+      animation: none;
+      background: #14532d;
+      border-color: #86efac;
+      color: #ffffff;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Sección de recuerdos y agradecimiento (se despliega al picar Regalo) */
+    .memories-section {
+      display: none;
+      width: 100%;
+      max-width: 660px;
+      margin-top: 32px;
+      z-index: 20;
+    }
+
+    .memories-section.show {
+      display: block;
+    }
+
+    .memories-header {
+      text-align: center;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 1.1s ease, transform 1.1s ease;
+    }
+
+    .memories-header.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .memories-header span {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fde68a;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .memories-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: #fef3c7;
+    }
+
+    /* Grid de 4 fotos tipo Polaroid ideales para móvil */
+    .photos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-bottom: 30px;
+    }
+
+    .photo-card {
+      background: #fffef9;
+      padding: 12px 12px 26px;
+      border-radius: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(30px) scale(0.96);
+      transition: opacity 1.35s ease, transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-card:nth-child(odd).visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-1deg);
+    }
+
+    .photo-card:nth-child(even).visible {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(1deg);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      max-height: 430px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Tarjeta final de agradecimiento que aparece poco a poco */
+    .gratitude-card {
+      background: rgba(255, 253, 247, 0.96);
+      color: #292524;
+      border-radius: 20px;
+      padding: 34px 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(253, 230, 138, 0.45);
+      border-top: 6px solid #d97706;
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+    }
+
+    .gratitude-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gratitude-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      color: #b91c1c;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .gratitude-line {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.34rem;
+      font-weight: 600;
+      line-height: 1.65;
+      color: #27272a;
+      margin-bottom: 16px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.3s ease, transform 1.3s ease;
+    }
+
+    .gratitude-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gratitude-sign {
+      margin-top: 22px;
+      text-align: right;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      font-weight: 700;
+      color: #14532d;
+      opacity: 0;
+      transition: opacity 1.4s ease;
+    }
+
+    .gratitude-sign.visible {
+      opacity: 1;
     }
 
     @media (min-width: 600px) {
@@ -404,6 +565,15 @@
       }
       .letter-body p {
         font-size: 1.4rem;
+      }
+      .photos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .photo-card img {
+        height: 310px;
+      }
+      .gratitude-card {
+        padding: 42px 44px;
       }
       .envelope-wrapper {
         width: 350px;
@@ -427,9 +597,7 @@
   </style>
 </head>
 <body>
-  <!-- Carrusel lento de fotos de fondo -->
-  <div class="bg-slideshow" id="bgSlideshow"></div>
-  <div class="bg-overlay"></div>
+  <div class="ambient-glow"></div>
 
   <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
     <span id="musicIcon">🔊</span> <span>Música navideña</span>
@@ -472,38 +640,48 @@
         Con todo mi cariño y agradecimiento,<br>
         <span class="signature-name">pipe</span>
       </div>
+
+      <!-- Botón para abrir el regalo (fotos + agradecimiento) -->
+      <div class="gift-cta-wrapper">
+        <button class="gift-reveal-btn" id="giftBtn" onclick="abrirRegalo()">
+          <span>🎁</span> <span>Ver mi regalo para ustedes</span>
+        </button>
+      </div>
     </article>
   </main>
 
+  <!-- Sección 3: Fotos 1 por 1 y agradecimiento gradual -->
+  <section class="memories-section" id="memoriesSection">
+    <div class="memories-header" id="memoriesHeader">
+      <span>✨ Nuestro mejor regalo ✨</span>
+      <h2>Los momentos que más valoro</h2>
+    </div>
+
+    <div class="photos-grid">
+      <div class="photo-card" id="photo1">
+        <img src="foto1.jpg" alt="Recuerdo en familia 1" loading="lazy">
+      </div>
+      <div class="photo-card" id="photo2">
+        <img src="foto2.jpg" alt="Recuerdo en familia 2" loading="lazy">
+      </div>
+      <div class="photo-card" id="photo3">
+        <img src="foto3.jpg" alt="Recuerdo en familia 3" loading="lazy">
+      </div>
+      <div class="photo-card" id="photo4">
+        <img src="foto4.jpg" alt="Recuerdo en familia 4" loading="lazy">
+      </div>
+    </div>
+
+    <div class="gratitude-card" id="gratitudeCard">
+      <h3>Para ustedes, con todo mi corazón ❤️</h3>
+      <p class="gratitude-line" id="gLine1">Más allá de cualquier regalo bajo el árbol, el verdadero regalo de mi vida siempre han sido ustedes dos.</p>
+      <p class="gratitude-line" id="gLine2">Gracias por estar conmigo en cada etapa, por celebrar mis logros en la prepa, por tenerme paciencia y por impulsarme siempre a ser mejor persona.</p>
+      <p class="gratitude-line" id="gLine3">Todo lo que soy y todo lo que sueño construir es gracias al amor y al ejemplo que me dan todos los días. ¡Feliz Navidad, los amo muchísimo!</p>
+      <div class="gratitude-sign" id="gSign">— Su hijo, pipe 🎄</div>
+    </div>
+  </section>
+
   <script>
-    // 0. Pon aquí los nombres de tus fotos subidas al repositorio (ej. 'foto1.jpg', 'foto2.jpg')
-    const fotos = [
-      'foto1.jpg',
-      'foto2.jpg',
-      'foto3.jpg',
-      'foto4.jpg'
-    ];
-
-    const slideshowEl = document.getElementById('bgSlideshow');
-    const slides = [];
-
-    fotos.forEach((src, idx) => {
-      const div = document.createElement('div');
-      div.className = 'bg-slide' + (idx === 0 ? ' active' : '');
-      div.style.backgroundImage = `url('${src}')`;
-      slideshowEl.appendChild(div);
-      slides.push(div);
-    });
-
-    let currentSlide = 0;
-    if (slides.length > 1) {
-      setInterval(() => {
-        slides[currentSlide].classList.remove('active');
-        currentSlide = (currentSlide + 1) % slides.length;
-        slides[currentSlide].classList.add('active');
-      }, 6500); // Cambia cada 6.5 segundos de forma lenta
-    }
-
     // 1. Generador de copos de nieve
     const snowSymbols = ['❄', '❅', '❆', '•'];
     for (let i = 0; i < 45; i++) {
@@ -634,6 +812,71 @@
         letter.classList.add('show');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }, 1250);
+    }
+
+    // 4. Secuencia lenta al picar el botón "Regalo": 4 fotos una por una + texto gradual
+    let giftOpened = false;
+    function abrirRegalo() {
+      const section = document.getElementById('memoriesSection');
+      const btn = document.getElementById('giftBtn');
+
+      if (giftOpened) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      giftOpened = true;
+
+      btn.classList.add('opened');
+      btn.innerHTML = '<span>❤️</span> <span>Regalo abierto</span>';
+
+      section.classList.add('show');
+
+      setTimeout(() => {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+
+      // Encabezado
+      setTimeout(() => {
+        document.getElementById('memoriesHeader').classList.add('visible');
+      }, 300);
+
+      // Aparecen las 4 fotos lentamente una tras otra (cada 1.3 segundos)
+      const photoIds = ['photo1', 'photo2', 'photo3', 'photo4'];
+      photoIds.forEach((id, index) => {
+        setTimeout(() => {
+          const card = document.getElementById(id);
+          card.classList.add('visible');
+          // En celular acompaña suavemente el scroll conforme van saliendo
+          if (window.innerWidth < 600) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }, 900 + index * 1350);
+      });
+
+      // Después de la 4ta foto, aparece la tarjeta de agradecimiento y sus párrafos poco a poco
+      const baseTime = 900 + photoIds.length * 1350 + 400;
+
+      setTimeout(() => {
+        const gCard = document.getElementById('gratitudeCard');
+        gCard.classList.add('visible');
+        gCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, baseTime);
+
+      setTimeout(() => {
+        document.getElementById('gLine1').classList.add('visible');
+      }, baseTime + 700);
+
+      setTimeout(() => {
+        document.getElementById('gLine2').classList.add('visible');
+      }, baseTime + 1900);
+
+      setTimeout(() => {
+        document.getElementById('gLine3').classList.add('visible');
+      }, baseTime + 3100);
+
+      setTimeout(() => {
+        document.getElementById('gSign').classList.add('visible');
+      }, baseTime + 4200);
     }
   </script>
 </body>
