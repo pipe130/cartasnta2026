@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta para Santa 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #1d3c34 0%, #0d1f1b 55%, #07110f 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+      color: #f8fafc;
+    }
+
+    /* Luces cálidas de fondo */
+    .ambient-glow {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.14) 0%, transparent 70%);
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Copos de nieve */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #ffffff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(50vh) translateX(18px) rotate(180deg);
+      }
+      100% {
+        transform: translateY(110vh) translateX(-12px) rotate(360deg);
+      }
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fde68a;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Escena del Sobre */
+    .envelope-scene {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .envelope-scene.hide {
+      opacity: 0;
+      transform: scale(0.92) translateY(-20px);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 310px;
+      height: 205px;
+      cursor: pointer;
+      perspective: 1000px;
+      animation: floatEnvelope 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatEnvelope {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #991b1b, #7f1d1d);
+      border-radius: 14px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Hoja asomándose por dentro */
+    .inner-paper-preview {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      height: 170px;
+      background: #fffdf7;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 22px;
+      color: #7f1d1d;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Bolsillo frontal del sobre */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      border-left: 155px solid #b91c1c;
+      border-right: 155px solid #a31616;
+      border-top: 105px solid transparent;
+      border-bottom: 100px solid #991b1b;
+    }
+
+    /* Solapa superior que se abre */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 155px solid transparent;
+      border-right: 155px solid transparent;
+      border-top: 118px solid #dc2626;
+      transform-origin: top;
+      transition: transform 0.65s ease, z-index 0.2s ease;
+      z-index: 4;
+      filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
+    }
+
+    /* Sello dorado */
+    .wax-seal {
+      position: absolute;
+      top: 86px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      background: radial-gradient(circle at 30% 30%, #fde68a, #d97706 70%, #92400e);
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* Animación al tocar el sobre */
+    .envelope-wrapper.open {
+      animation: none;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+    }
+
+    .envelope-wrapper.open .inner-paper-preview {
+      transform: translateY(-75px);
+    }
+
+    .tap-hint {
+      margin-top: 28px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #fde68a;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      padding: 10px 22px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      animation: pulseText 2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* Hoja desplegada de la carta */
+    .letter-container {
+      display: none;
+      width: 100%;
+      max-width: 650px;
+      z-index: 20;
+      margin: 24px 0;
+    }
+
+    .letter-container.show {
+      display: block;
+      animation: unfoldLetter 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes unfoldLetter {
+      0% {
+        opacity: 0;
+        transform: translateY(45px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .paper-sheet {
+      background: linear-gradient(180deg, #fffef9 0%, #fcf8ee 100%);
+      color: #292524;
+      border-radius: 18px;
+      padding: 40px 28px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(217, 119, 6, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .paper-sheet::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        45deg,
+        #b91c1c,
+        #b91c1c 14px,
+        #fffef9 14px,
+        #fffef9 28px,
+        #15803d 28px,
+        #15803d 42px,
+        #fffef9 42px,
+        #fffef9 56px
+      );
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(180, 83, 9, 0.18);
+    }
+
+    .north-pole-stamp {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px dashed #fca5a5;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: #14532d;
+      margin-bottom: 20px;
+    }
+
+    .letter-body p {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: #334155;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .highlight-gift {
+      color: #b91c1c;
+      font-weight: 600;
+      background: rgba(254, 226, 226, 0.55);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .letter-footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px dashed #cbd5e1;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      color: #1e293b;
+    }
+
+    .signature-name {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #b91c1c;
+    }
+
+    @media (min-width: 600px) {
+      .paper-sheet {
+        padding: 48px 46px;
+      }
+      .envelope-wrapper {
+        width: 350px;
+        height: 230px;
+      }
+      .envelope-pocket::before {
+        border-left-width: 175px;
+        border-right-width: 175px;
+        border-top-width: 118px;
+        border-bottom-width: 112px;
+      }
+      .envelope-flap {
+        border-left-width: 175px;
+        border-right-width: 175px;
+        border-top-width: 132px;
+      }
+      .wax-seal {
+        top: 98px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <button class="music-btn" id="musicToggle" onclick="toggleMusic()">
+    <span id="musicIcon">🔊</span> <span id="musicLabel">Música navideña</span>
+  </button>
+
+  <!-- Pantalla 1: Sobre cerrado -->
+  <div class="envelope-scene" id="envelopeScene">
+    <div class="envelope-wrapper" id="envelopeWrapper" onclick="abrirCarta()">
+      <div class="envelope">
+        <div class="inner-paper-preview">Querido Santa...</div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">🎄</div>
+      </div>
+    </div>
+    <div class="tap-hint" onclick="abrirCarta()">✨ Toca la carta para abrir ✨</div>
+  </div>
+
+  <!-- Pantalla 2: Hoja desplegada -->
+  <main class="letter-container" id="letterContainer">
+    <article class="paper-sheet">
+      <div class="letter-header">
+        <span class="north-pole-stamp">🎅 Correo Oficial • Polo Norte</span>
+        <span style="font-size: 1.3rem;">🎄✨</span>
+      </div>
+
+      <h1 class="greeting">Querido Santa</h1>
+
+      <div class="letter-body">
+        <p>Este año me toca escribirte desde una etapa completamente nueva en mi vida: ¡ya entré a la prepa! Al principio el cambio se sintió pesado; fueron materias nuevas, proyectos más exigentes y un ritmo mucho más rápido al que me tocó adaptarme. Pero la verdad es que le puse todas las ganas del mundo, me esforcé muchísimo cada día y hoy puedo decir con mucho orgullo que logré cerrar este primer semestre con muy buenas calificaciones.</p>
+
+        <p>Sé perfectamente que no soy perfecto y que todavía tengo mis cosas que mejorar—sobre todo con mantener mi cuarto ordenado, aunque te juro que me estoy esforzando cada vez más por tener todo en su lugar—, pero también sé que este año he dado el corazón tanto en la escuela como en mis entrenamientos y en cada meta que me propongo.</p>
+
+        <p>Por todo ese esfuerzo, esta Navidad me encantaría pedirte algo muy especial: una <span class="highlight-gift">impresora 3D</span>. Para mí no sería simplemente un regalo más para pasar el rato; siempre veo proyectos increíbles, inventos y piezas de electrónica o robótica que me encantaría crear, y tenerla significaría por fin poder hacer realidad todas esas ideas que tengo en la cabeza con mis propias manos, desde mi escritorio. Sería una herramienta para seguir aprendiendo, crear cosas útiles o reparaciones para la casa y llevar mi creatividad al siguiente nivel —y te prometo hacerle su espacio bien organizado y mantener mi cuarto al cien—.</p>
+
+        <p>Antes de despedirme, quiero darte las gracias desde lo más profundo de mi corazón por todos los regalos de las Navidades pasadas. Hoy que voy creciendo, entiendo de verdad el tiempo, el cariño, el esfuerzo y el sacrificio que siempre hubo detrás de cada detalle para verme sonreír y sorprenderme cada navidad. Es algo que me llena de gratitud, que valoro con el alma y que nunca se me va a olvidar. Gracias por creer en mí, por apoyarme incondicionalmente en mis sueños y por hacer que esta época siga conservando toda su magia, sin importar cuántos años pasen.</p>
+      </div>
+
+      <div class="letter-footer">
+        Con todo mi cariño y agradecimiento,<br>
+        <span class="signature-name">pipe</span>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // 1. Generador de copos de nieve
+    const snowSymbols = ['❄', '❅', '❆', '•'];
+    for (let i = 0; i < 48; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = snowSymbols[Math.floor(Math.random() * snowSymbols.length)];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (Math.random() * 13 + 9) + 'px';
+      flake.style.opacity = (Math.random() * 0.65 + 0.25).toFixed(2);
+      flake.style.animationDuration = (Math.random() * 6 + 6) + 's';
+      flake.style.animationDelay = (Math.random() * -10) + 's';
+      document.body.appendChild(flake);
+    }
+
+    // 2. Melodía navideña suave tipo cajita musical (Web Audio API - sin archivos externos)
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    // Notas de "Noche de Paz" (Frecuencia en Hz, duración en segundos)
+    const melody = [
+      [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
+      [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.1],
+      [587.33, 0.85], [587.33, 0.45], [493.88, 1.1],
+      [523.25, 0.85], [523.25, 0.45], [392.00, 1.1],
+      [440.00, 0.85], [440.00, 0.45], [523.25, 0.65], [493.88, 0.25], [440.00, 0.45],
+      [392.00, 0.65], [440.00, 0.25], [392.00, 0.45], [329.63, 1.2],
+      [587.33, 0.85], [587.33, 0.45], [659.25, 0.65], [587.33, 0.25], [493.88, 0.45],
+      [523.25, 1.1], [659.25, 1.2],
+      [523.25, 0.65], [392.00, 0.25], [329.63, 0.45], [392.00, 0.65], [349.23, 0.25], [293.66, 0.45],
+      [261.63, 1.6]
+    ];
+
+    function playBellNote(freq, duration) {
+      if (!audioCtx || !isPlaying) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = audioCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.03, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+
+      osc.connect(gain);
+      harmonic.connect(harmonicGain);
+      harmonicGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + duration + 0.65);
+      harmonic.stop(now + duration + 0.65);
+    }
+
+    function startChristmasMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      isPlaying = true;
+      updateMusicButton();
+
+      let index = 0;
+      function nextNote() {
+        if (!isPlaying) return;
+        const [freq, dur] = melody[index];
+        playBellNote(freq, dur);
+        index = (index + 1) % melody.length;
+        const pause = index === 0 ? 1800 : dur * 1000;
+        melodyTimer = setTimeout(nextNote, pause);
+      }
+      nextNote();
+    }
+
+    function stopChristmasMusic() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      updateMusicButton();
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        stopChristmasMusic();
+      } else {
+        startChristmasMusic();
+      }
+    }
+
+    function updateMusicButton() {
+      const btn = document.getElementById('musicToggle');
+      const icon = document.getElementById('musicIcon');
+      btn.style.display = 'flex';
+      icon.textContent = isPlaying ? '🔊' : '🔇';
+    }
+
+    // 3. Secuencia de apertura del sobre y despliegue de la carta
+    let opened = false;
+    function abrirCarta() {
+      if (opened) return;
+      opened = true;
+
+      startChristmasMusic();
+
+      const wrapper = document.getElementById('envelopeWrapper');
+      const scene = document.getElementById('envelopeScene');
+      const letter = document.getElementById('letterContainer');
+
+      wrapper.classList.add('open');
+
+      setTimeout(() => {
+        scene.classList.add('hide');
+      }, 750);
+
+      setTimeout(() => {
+        scene.style.display = 'none';
+        letter.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 1250);
+    }
+  </script>
+</body>
+</html>
